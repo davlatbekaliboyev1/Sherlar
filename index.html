@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherlar olami</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>✒️ Sherlar olami</h1>
+  <p id="count"></p>
+  <div id="tabs"><button id="t1" class="on">📚 Mening sherlarim</button><button id="t2">🌐 Onlayn qidiruv</button></div>
+  <input id="q" type="search" placeholder="Sher yoki nom bo'yicha qidirish...">
+  <div id="cats"></div>
+</header>
+<main id="list"></main>
+<section id="online" hidden>
+  <form id="of"><input id="oq" type="search" placeholder="Onlayn qidirish: shoir yoki sher nomi..." required><button>🔎 Qidirish</button></form>
+  <div id="src">
+    <label><input type="checkbox" value="uz" checked> Vikimanba (o'zbek)</label>
+    <label><input type="checkbox" value="ru" checked> Викитека (rus)</label>
+    <label><input type="checkbox" value="en" checked> PoetryDB (ingliz)</label>
+  </div>
+  <div id="web"></div>
+  <p id="ostat"></p>
+  <div id="ores"></div>
+</section>
+<footer>
+  <button id="rnd">🎲 Tasodifiy sher</button>
+  <p>Mening sherlarim — original. Onlayn natijalar Vikimanba va PoetryDB manbalaridan olinadi.</p>
+</footer>
+<div id="modal" hidden><div class="box"><button id="close">✕</button><h2 id="mt"></h2><small id="mc"></small><pre id="mx"></pre><button id="copy">📋 Nusxalash</button></div></div>
+<script src="poems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+const POEMS = [
+// Vatan
+{t:"Vatan tongi",c:"Vatan",x:"Tong otsa quyosh yuzimni silar,\nShamol qo'shiq aytib quloqqa kirar.\nSeni sevmoq mening eng katta baxtim,\nYuragim har onda senga intilar."},
+{t:"Ona tuproq",c:"Vatan",x:"Bu tuproq bobolar izidan to'la,\nHar qadam tarixga ochilgan yo'la.\nAsrasak, o'sadi mehr daraxti,\nYashnaydi Vatanim yil sayin ola."},
+{t:"Bayroq",c:"Vatan",x:"Osmonda hilpirar bayrog'im mening,\nIfodasi nurli ertalab, tong, kun.\nUni ko'rgan sayin ko'ksim to'ladi,\nFaxrim shu: bu yurt menikidir, bil, bugun."},
+{t:"Yurtim bog'lari",c:"Vatan",x:"Bog'larda gullaydi olma, o'rik, gul,\nHavosi muattar, bo'ylari sut-bol.\nShu yurtda tug'ilib, shu yerda o'smoq,\nBaxtning o'zi shudir, bundan ko'p kamol."},
+{t:"Yo'l",c:"Vatan",x:"Uzoqqa ketsam ham, qaytar yo'lim bor,\nQishloqda kutadi eshigim, chiroq.\nVatan deb atagan shu bir parcha yer,\nYurakda har doim yonadi o'choq."},
+{t:"Samarqand shomi",c:"Vatan",x:"Registon ustida botar quyosh,\nGumbazlar oltindek tovlanar sekin.\nShu go'zal shaharning tarixi ichra\nYashaydi ajdodning donishmand ekin."},
+{t:"Birlik",c:"Vatan",x:"Bir tolani uzmoq oson bo'lsa-da,\nBirlashgan ip uzilmas, bilib qo'y.\nEl bo'lib turganda kuchli bo'lamiz,\nBirlikda yashaymiz, shuni ko'ngilga tuy."},
+// Muhabbat
+{t:"Ko'zlaring",c:"Muhabbat",x:"Ko'zlaring chiroqdir tun qoronig'ida,\nYo'limni yoritar sening nuring.\nSenga qarab turib, tinchlik topaman,\nQalbim senga mehmon, sen mening yurtim."},
+{t:"Ismingni aytsam",c:"Muhabbat",x:"Ismingni aytsam, jim bo'lar dunyo,\nYurak urishini eshitar quloq.\nSen yonimda bo'lsang, kamdir hech narsa,\nBaxt shu, sen bor joyda bo'lsa o'tloq."},
+{t:"Kutish",c:"Muhabbat",x:"Kutaman, kelasan degan umid bor,\nEshikka boqaman har kun, har on.\nSoat sekin yursa, sabr qilaman,\nSeni deb yashayman, ey jonu jahon."},
+{t:"Maktub",c:"Muhabbat",x:"Yozdim bir maktubni to'lqin qog'ozga,\nSo'zlarim ichida yuragim uxlar.\nO'qisang, tabassum qilarsan, bilaman,\nSenga atalgan har misra ruhlar."},
+{t:"Yomg'ir tagida",c:"Muhabbat",x:"Yomg'ir yog'ar edi, yurdik ikkimiz,\nSoyabon bo'lmadi, kulgi bor edi.\nIslangan kiyimdan, issiq yuragdan\nBu kun ham xotira bo'lib qoldi."},
+{t:"Sevgi nima?",c:"Muhabbat",x:"Sevgi — bir qo'l, yiqilsang tutadi,\nSevgi — bir so'z, ko'ngilni to'ldirar.\nSevgi — jim turib ham tushunish,\nOdamni odam qilgan xazina bu."},
+// Ona
+{t:"Onajon",c:"Ona",x:"Onajon, sening qo'ling issiq non kabi,\nSening duoing menga qalqon bo'lgan.\nQayerda bo'lsam ham, yodingda yuraman,\nSen mening dunyomning eng ulug' onasi."},
+{t:"Alla",c:"Ona",x:"Allalar aytilgan tungi sokinlikda,\nOnaning ovozi ipakdek yumshoq.\nUyquga ketardim, tushimda quyosh,\nHozir ham eslayman, u ovoz yoqimli, toza."},
+{t:"Onam qo'llari",c:"Ona",x:"Onamning qo'llari ishdan toliqqan,\nLekin ular menga eng yumshoq joy.\nBir umr to'lay olmasman qarzimni,\nBu mehr dengiz, bu mehr — behisob loy."},
+{t:"Ona duosi",c:"Ona",x:"Ketayotsam yo'lga, duo qilar u,\nEshik oldida to'xtab qolar uzoq.\nOna duosidan kuch olgan farzand\nHech qachon yiqilmas, yolg'iz emas, mo'tabar yoq."},
+{t:"Ona tabassumi",c:"Ona",x:"Onam kulsa, uyim yorishib ketar,\nDerazadan quyosh kirib kelgandek.\nShu tabassum uchun yashayman, onajon,\nBaxtim sening kulgingdan boshlanar, chindek."},
+{t:"Kechirim",c:"Ona",x:"Xato qilsam ham, u kechirar doim,\nQarshi bir so'z demas, faqat qaraydi.\nOna mehri — yer yuzidagi eng\nTo'g'ri, sof, pokiza va ulug' yo'ldir."},
+// Tabiat
+{t:"Bahor",c:"Tabiat",x:"Qor erib ketdi, yer uyg'ondi,\nKo'k o't ko'tarildi, gul ochildi.\nQushlar qaytdi uzoq sayohatdan,\nBahor keldi, dunyo kulib chiqdi."},
+{t:"Yoz kechasi",c:"Tabiat",x:"Yoz kechasi yulduzlar chaqnaydi,\nSokin ariq oqadi, jilo beradi.\nHavoda gul hidi, jimlik, osoyishta,\nBu tun xotiramda uzoq yashaydi."},
+{t:"Kuz",c:"Tabiat",x:"Barglar sariq tusga kirdi, yerga tushdi,\nShamol ularni o'ynab uchirdi.\nKuzning ham o'z go'zalligi bor,\nOltin rang olamni to'ldirdi."},
+{t:"Qish",c:"Tabiat",x:"Oppoq qor yopdi tog' va dalani,\nSukunat cho'kdi butun olamga.\nPechkada olov, choy qaynab turar,\nQish ham mehr bilan to'la, bamisol xonim."},
+{t:"Daryo",c:"Tabiat",x:"Daryo oqadi, to'xtamay oqar,\nToshlarni aylanib, yo'lni topar.\nUnday bo'l, to'siq bo'lsa ham sen,\nMaqsad sari intil, bir kun yetar."},
+{t:"Tog'",c:"Tabiat",x:"Tog' cho'qqisi bulutga tegar,\nUnga chiqmoq uchun sabr kerak.\nHar qadam og'ir, lekin yuqorida\nManzara kutadi, ko'ngilga yeyak."},
+{t:"Yomg'ir",c:"Tabiat",x:"Yomg'ir tomchilari deraza chertar,\nYer tashna edi, ichdi to'yguncha.\nYomg'irdan keyin havo toza bo'lar,\nDunyo yangilanar, yashnar bir oncha."},
+// Hayot
+{t:"Bugun",c:"Hayot",x:"Kecha o'tib ketdi, ertaga noma'lum,\nBugun qo'lingda, undan foydalan.\nHar kuning o'zingga sovg'a deb bil,\nUni mazmunli o'tkaz, qadriga yet, jon."},
+{t:"Yiqilish",c:"Hayot",x:"Yiqilding, nima bo'pti, tur o'rningdan,\nChang-to'zonni qoq-da, yur yana oldinga.\nYiqilmagan odam yurishni bilmas,\nXatolar o'rgatar, sabr bo'lsin tayanch."},
+{t:"Sabr",c:"Hayot",x:"Urug' ekilgan kuni meva bermas,\nSuv ber, kut, parvarish qil, sabr qil.\nBir kun shoxlari og'irlashar,\nSabr qilgan odam albatta yutadi."},
+{t:"Vaqt",c:"Hayot",x:"Vaqt oqadi, uni to'xtatib bo'lmas,\nQum soatdek, har zarra o'tib ketar.\nUni bekor sarflama, ey do'stim,\nBir daqiqa ham qaytib kelmas, bilgin."},
+{t:"Kichik qadam",c:"Hayot",x:"Katta yo'l ham bitta qadamdan boshlanar,\nBugun kichik bo'lsa, hechqisi yo'q.\nHar kuni oz-ozdan yursang, bir kuni\nEng uzoq manzilga yetib borasan, tuyg'u."},
+{t:"Shukur",c:"Hayot",x:"Bir piyola choy, issiq bir non,\nTinch uyqu, sog'lom badan — bular boylik.\nHar kuni shukr qilgan odam\nQalbida topadi chinakam to'qlik."},
+{t:"Yo'l ochiq",c:"Hayot",x:"Yo'l oldingda ochiq, qo'rqma, yur,\nKo'p to'siq chiqar, lekin sen kuchlisan.\nO'zingga ishon, orzuing yo'lida\nEng katta g'alaba — to'xtamaslik, bilgin."},
+// Ilm
+{t:"Kitob",c:"Ilm",x:"Kitob — bir sahifa, ichida dunyo,\nO'qigan har so'zing aqlga nur bo'lar.\nKitob do'st kabi sodiq va sof,\nUni sevgan inson hech qachon adashmas."},
+{t:"Ilm nuri",c:"Ilm",x:"Ilm — qorong'ida yonib turgan sham,\nYo'lni ko'rsatadi, jaholatni quvar.\nO'rgan, izla, so'ra, hech to'xtama,\nIlm olgan kishi doim yuksalar."},
+{t:"Ustoz",c:"Ilm",x:"Ustoz — yo'l ko'rsatgan, ko'zni ochgan inson,\nSabr bilan o'rgatar, kechirar xatoni.\nUning mehnatini qadrlay bilsang,\nEtasan zakovatda yuksak bir joy ham."},
+{t:"Savol",c:"Ilm",x:"Savol bermoq — bu donolik belgisi,\nBilmaslikdan uyalma, so'ra, o'rgan.\nHar bir javob yangi savol tug'diradi,\nIlm ana shunday kengayib borgan."},
+{t:"Kod yozish",c:"Ilm",x:"Bir qator kod yozdim, ishladi, voy!\nXato ham chiqdi, tuzatdim yana.\nDasturchi bo'lish — sabr va izlanish,\nHar xato ichida yashirin dars bor, bunda."},
+{t:"Maktab yo'li",c:"Ilm",x:"Ertalab maktabga shoshar bolalar,\nSumkada daftar, ko'zlarda orzu.\nKelajak ularning qo'lida bugun,\nIlm bilan yuksalar, yorug' bo'lar tong-u."},
+// Do'stlik
+{t:"Do'st",c:"Do'stlik",x:"Haqiqiy do'st — qiyin kunda yonida,\nQuvonchda ham, qayg'uda ham birga.\nUni topsang agar, asra ko'zdek,\nBir do'st yuz boylikdan afzal, ko'p bo'lsa ham ziyo."},
+{t:"Sadoqat",c:"Do'stlik",x:"Do'stlik — o'zaro ishonch asosi,\nYolg'on bilan buzilar, haqiqat bilan o'sar.\nSodiq do'st bilan o'tgan har lahza\nXotira bo'lib yurakda qolar."},
+{t:"Birga",c:"Do'stlik",x:"Birga kuldik, birga yig'ladik,\nBirga yengdik har bir qiyinchilikni.\nSen yonimda bo'lsang, do'stim,\nDunyo kichik tuyular, osonlikni."},
+{t:"Choy davrasi",c:"Do'stlik",x:"Choy ustida davra, suhbat qizg'in,\nKulgi yangrar, g'amlar yo'qolar.\nShunday daqiqalar umrga arzir,\nDo'stlar bor joyda baxt qolar."},
+{t:"Yordam",c:"Do'stlik",x:"Yordam qo'lin cho'z, so'ramasa ham,\nKo'zdan bilib ol, ko'ngildan tushun.\nBir yaxshilik qaytib keladi albat,\nMehr ekkan odam hosil yig'ar bugun."},
+// Orzu
+{t:"Orzu",c:"Orzu",x:"Orzu qilmoq — qanot yasamoq kabi,\nUchmoq uchun avval ishonch kerak.\nHar katta ishning boshida orzu,\nUni amalga oshirgan jasur yurak."},
+{t:"Yulduz",c:"Orzu",x:"Osmondagi yulduz uzoq ko'rinar,\nLekin intilgan unga yaqinlashar.\nOrzuing baland bo'lsin, do'stim,\nMehnat bilan uni qo'lga olasan."},
+{t:"Birinchi o'yin",c:"Orzu",x:"Yaratmoqchiman o'z o'yinimni,\nQahramon, olam, qiziq hikoya.\nKod yozaman, har kuni o'rganaman,\nBir kun hamma o'ynar, shu bor niyat, orzu."},
+{t:"Yangi sayt",c:"Orzu",x:"Sahifa ochaman, rang va shakl bilan,\nO'z loyihalarim unda yashaydi.\nBir kun butun dunyo ko'rar uni,\nShu orzu har kuni meni quvvatlaydi."},
+{t:"Ertangi kun",c:"Orzu",x:"Ertangi kunga umid bilan boqaman,\nO'tgan xatolardan saboq olib.\nYangi tong yangi imkoniyat keltirar,\nIntilaman, orzuga yo'l solib."},
+{t:"Qanot",c:"Orzu",x:"Har bir inson qalbida qanot bor,\nKimdir bilmaydi, kimdir sezadi.\nIshon, o'z kuchingga, harakat qil,\nBir kun uchib ketasan, parvoz boshlanadi."}
+];
